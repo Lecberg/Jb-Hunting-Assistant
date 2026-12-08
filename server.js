@@ -1191,6 +1191,6 @@ if (require.main === module) {
   });
 }
 
-module.exports = {
-  handleRequest
-};
+handleRequest.handleRequest = handleRequest;
+
+module.exports = handleRequest;
