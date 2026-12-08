@@ -7,6 +7,7 @@ const zlib = require("node:zlib");
 const { URL } = require("node:url");
 
 const PORT = process.env.PORT || 3000;
+const DIST_DIR = path.join(__dirname, "dist");
 const PUBLIC_DIR = path.join(__dirname, "public");
 const DEFAULT_BRAVE_SEARCH_API_ENDPOINT = "https://api.search.brave.com/res/v1/web/search";
 
@@ -15,7 +16,17 @@ const mimeTypes = {
   ".css": "text/css; charset=utf-8",
   ".js": "application/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
-  ".svg": "image/svg+xml"
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
+  ".gif": "image/gif",
+  ".ico": "image/x-icon",
+  ".woff": "font/woff",
+  ".woff2": "font/woff2",
+  ".txt": "text/plain; charset=utf-8",
+  ".map": "application/json; charset=utf-8"
 };
 
 function loadEnvFile() {
@@ -980,10 +991,11 @@ async function searchCompanyContext({ jobText, jobUrl, companyName }) {
 }
 
 function handleStatic(req, res, pathname) {
+  const staticDir = fs.existsSync(path.join(DIST_DIR, "index.html")) ? DIST_DIR : PUBLIC_DIR;
   const safePath = pathname === "/" ? "/index.html" : pathname;
-  const filePath = path.normalize(path.join(PUBLIC_DIR, safePath));
+  const filePath = path.normalize(path.join(staticDir, safePath));
 
-  if (filePath !== PUBLIC_DIR && !filePath.startsWith(PUBLIC_DIR + path.sep)) {
+  if (filePath !== staticDir && !filePath.startsWith(staticDir + path.sep)) {
     res.writeHead(403);
     res.end("Forbidden");
     return;
@@ -991,6 +1003,19 @@ function handleStatic(req, res, pathname) {
 
   fs.readFile(filePath, (error, data) => {
     if (error) {
+      if (!path.extname(safePath)) {
+        const spaEntry = path.join(staticDir, "index.html");
+        fs.readFile(spaEntry, (spaError, spaData) => {
+          if (spaError) {
+            res.writeHead(404);
+            res.end("Not found");
+            return;
+          }
+          res.writeHead(200, { "Content-Type": mimeTypes[".html"] });
+          res.end(spaData);
+        });
+        return;
+      }
       res.writeHead(404);
       res.end("Not found");
       return;

@@ -3,6 +3,8 @@
 !.env.example
 
 node_modules/
+dist/
+*.tsbuildinfo
 npm-debug.log*
 
 .vercel

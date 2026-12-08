@@ -1,6 +1,6 @@
 # CareerPilot AI Application Studio Prototype
 
-CareerPilot AI — turns your resume + a job posting into a tailored application kit: fit analysis, resume fixes, cover letter, and application email. Zero-dependency Node.js with SSRF-safe job fetching and Brave Search company research, deployed on Vercel.
+CareerPilot AI — turns your resume + a job posting into a tailored application kit: fit analysis, resume fixes, cover letter, and application email. Node.js backend with SSRF-safe job fetching and Brave Search company research, paired with a React 19 + Tailwind CSS v4 frontend powered by WebGL2 Liquid Glass UI, deployed on Vercel.
 
 ## Live Version
 
@@ -55,9 +55,19 @@ GENERATION_RATE_LIMIT_WINDOW_MS='600000'
 GENERATION_RATE_LIMIT_MAX='5'
 ```
 
-Then start the app:
+Then install dependencies and start the app:
+
+For development (Vite HMR + API middleware):
 
 ```bash
+npm install
+npm run dev
+```
+
+For production (builds `dist/` and starts the Node.js server):
+
+```bash
+npm run build
 npm start
 ```
 
@@ -66,6 +76,8 @@ Open:
 ```text
 http://localhost:3000
 ```
+
+(Or `http://localhost:5173` when running `npm run dev`.)
 
 ## What It Implements
 
@@ -78,7 +90,7 @@ http://localhost:3000
 - Staged progress bar during analysis and generation
 - OpenAI-compatible LLM generation through the backend
 - Structured application kit rendering
-- Light and dark liquid-glass themes following the system color-scheme preference
+- WebGL2 Liquid Glass UI controls (React 19 + Tailwind CSS v4) with automatic light/dark system theme sync and manual toggle switch
 - Saved application kit tracker (browser localStorage, per-browser, capped at 30 kits)
 - Per-IP rate limiting on the generation endpoints
 

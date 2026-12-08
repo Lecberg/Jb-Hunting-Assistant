@@ -1,0 +1,50 @@
+@layer ui-sdk;
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Sora", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Source Serif 4", "Charter", "Iowan Old Style", "Palatino Linotype", Georgia, Cambria, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #edf1fa;
+  }
+
+  html.dark {
+    background-color: #0b1020;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: clip;
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@keyframes pulse-step {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(21, 94, 239, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(21, 94, 239, 0.08);
+  }
+}
+
+.step-dot-active {
+  animation: pulse-step 1.15s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step-dot-active {
+    animation: none;
+  }
+}
